@@ -2,7 +2,7 @@
 
 An AI-powered concierge for Oregon soccer referees, providing quick answers about soccer rules, referee procedures, and Oregon-specific regulations.
 
-**Live Application:** [https://oregonreferee.app](https://oregonreferee.app)
+**Live Application:** [https://oregonref.chat](https://oregonref.chat)
 
 ## Project Structure
 

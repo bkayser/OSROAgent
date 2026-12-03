@@ -1,6 +1,6 @@
 # OSROAgent — Oregon Soccer Referee Concierge
 
-RAG chat app for Oregon soccer referees. Live at https://oregonreferee.app.
+RAG chat app for Oregon soccer referees. Live at https://oregonref.chat.
 
 - **Backend**: FastAPI (`backend/`), FAISS vector store, FastEmbed (`BAAI/bge-small-en-v1.5`) embeddings, Gemini (`gemini-3-flash-preview`) via `google-genai`.
 - **Frontend**: Vite + React 18 + Tailwind + react-router (`frontend/`), served by nginx in production.

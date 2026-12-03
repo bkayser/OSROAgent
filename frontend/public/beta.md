@@ -1,4 +1,4 @@
-## Welcome to OregonReferee.app
+## Welcome to OregonRef.chat
 
 This site is a **chat assistant for Oregon soccer referees**. Ask in plain language and get answers drawn from regional procedures, league information, and officiating resources—not generic web guesses.
 

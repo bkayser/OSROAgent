@@ -78,7 +78,7 @@ Each chunk carries a `scope` set at ingestion from where its source file lives:
 ## Deployment
 
 - **Local development**: run the backend (`uvicorn backend.main:app --reload --port 8080`) and frontend (`npm run dev` in `frontend/`) separately, or use the VS Code/Cursor launch configurations. `docker compose up` runs both containers, with the UI on http://localhost:8000.
-- **Production**: https://oregonreferee.app. Two Google Cloud Run services, `osro-agent-api` and `osro-agent-ui`, in project `oregon-referees`, region `us-west1`. Images are built with docker compose and pushed to `gcr.io/oregon-referees`.
+- **Production**: https://oregonref.chat. Two Google Cloud Run services, `osro-agent-api` and `osro-agent-ui`, in project `oregon-referees`, region `us-west1`. Images are built with docker compose and pushed to `gcr.io/oregon-referees`.
 - The API service runs a single instance (`min-instances 1`, `max-instances 1`) to stay warm and keep rate limiting consistent.
 - The vector store is not baked into the image. It is synced to the Cloud Storage bucket `oregon-referees-osro-vector-store`, which the API service mounts at `/app/vector_store`. Content changes therefore ship with `task ingest` and `task update-vector-store`, without rebuilding images.
 

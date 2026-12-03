@@ -2,7 +2,7 @@
 
 *Effective December 3, 2026*
 
-Oregon Soccer Referee Concierge (oregonreferee.app) is an independent project run by one person. It is not affiliated with OSRO, U.S. Soccer or any league or association. This page explains what the site collects, why, and where it goes.
+Oregon Soccer Referee Concierge (oregonref.chat) is an independent project run by one person. It is not affiliated with OSRO, U.S. Soccer or any league or association. This page explains what the site collects, why, and where it goes.
 
 **Short version:** there are no accounts, cookies, analytics or ads. Your questions and your IP address are logged so the answers can be reviewed and improved. Don't put personal information in your questions.
 
