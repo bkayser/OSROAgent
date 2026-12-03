@@ -81,7 +81,7 @@ If you are interested in taking your referee career to the next level, the OSRO 
 **Basic requirements:**
 
 1. You must be at least 18 years old
-2. Minimum 3 consecutive years of US Soccer registration as a Grassroots Referee
+2. Minimum 3 consecutive years of US Soccer registration as a Referee
 3. Documented game count including 25 games as a Center Referee and 15 games as an Assistant Referee on Adult Amateur games.
 
 **Upgrade process:**

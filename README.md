@@ -9,31 +9,37 @@ An AI-powered concierge for Oregon soccer referees, providing quick answers abou
 ```
 OSROAgent/
 ├── backend/              # FastAPI backend
-│   ├── __init__.py
-│   ├── main.py           # API endpoints
+│   ├── main.py           # API endpoints, retrieval, prompt
+│   ├── chat_log.py       # Chat/feedback logging to a Google Sheet
+│   ├── rate_limit.py     # Per-IP rate limiting
 │   ├── license_service.py # USSF license lookup
-│   └── license_data.json # License reference data
-├── frontend/             # Vite + React frontend
-│   ├── public/
+│   ├── license_data.json # License reference data
+│   └── test_license.py   # Tests for the license endpoint
+├── frontend/             # Vite + React frontend (nginx in production)
+│   ├── public/           # Static assets, markdown pages, organizations graph
 │   ├── src/
-│   │   ├── App.jsx       # Main chat component
-│   │   ├── index.css     # Tailwind CSS
+│   │   ├── App.jsx       # Layout, routes, chat, license lookup, feedback
+│   │   ├── OrganizationsPage.jsx / OrganizationsGraph.jsx
+│   │   ├── scopeSlug.js  # Resolves /<org-or-competition> URL slugs
 │   │   └── main.jsx      # React entry point
-│   ├── index.html
-│   ├── package.json
-│   ├── tailwind.config.js
-│   └── vite.config.js
+│   ├── nginx.conf        # Serves the UI and proxies /api/* to the backend
+│   └── vite.config.js    # Dev proxy for /api/*
 ├── scripts/              # Utility scripts (run via Task, not directly)
 │   ├── ingest.py         # Document ingestion
+│   ├── sync_orgs.py      # Generate org/competition files from the Google Sheet
 │   ├── fetch_pages.py    # Download webpages as markdown
 │   ├── build-push.sh     # Build and push Docker images
 │   ├── deploy-cloudrun.sh # Deploy to Cloud Run
 │   └── update-vector-store.sh # Sync vector store to GCS
-├── data/                 # Source documents for ingestion
-├── vector_store/         # Generated FAISS index
+├── data/                 # Source documents for ingestion (see README-ingest.md)
+│   ├── orgs/<slug>/      # Per-organization content
+│   └── competitions/<slug>/ # Per-competition content
+├── vector_store/         # Generated FAISS index and scope graph (gitignored)
+├── reftown_auth.py       # RefTown login for fetching protected pages
+├── run.py                # API server entry point used by the Docker image
 ├── Taskfile.yml          # Build and deploy tasks (task ingest, task deploy-full, etc.)
 ├── requirements.txt      # Python dependencies
-├── LICENSE
+├── ARCHITECTURE.md       # How the pieces fit together
 ├── README.md
 └── README-ingest.md      # Data ingestion guide
 ```
@@ -59,12 +65,11 @@ OSROAgent/
    pip install -r requirements.txt
    ```
 
-3. Add your Google API key to a `.env` file in the project root (e.g. `GOOGLE_API_KEY=your-api-key-here`). Docker Compose and the VS Code/Cursor launch config load it automatically; for running the backend directly, source `.env` or export the variable.
+3. Add your Google API key to a `.env` file in the project root (e.g. `GOOGLE_API_KEY=your-api-key-here`). Docker Compose and the VS Code/Cursor launch config load it automatically; for running the backend directly, source `.env` or export the variable. Ingestion additionally needs `REFTOWN_USERNAME` / `REFTOWN_PASSWORD` and the Google service-account key in `backend/oregon-referees*.json` (see [README-ingest.md](README-ingest.md)).
 
-4. Start the backend server:
+4. Start the backend server from the project root (the frontend dev proxy expects port 8080):
    ```bash
-   cd backend
-   uvicorn main:app --reload
+   uvicorn backend.main:app --reload --port 8080
    ```
 
 ### Frontend Setup
@@ -86,6 +91,15 @@ OSROAgent/
 
 1. Start the backend and frontend servers
 2. Ask questions about soccer rules and referee procedures!
+
+The chat needs a vector store to answer from the knowledge base; build one with `task ingest` (see below).
+
+### Tests
+
+```bash
+pip install pytest
+python -m pytest backend/test_license.py
+```
 
 ## Training the Model
 
@@ -113,12 +127,13 @@ Run task commands from the **project root** with your Python venv activated and 
 
 | Command | Description |
 |---------|-------------|
-| `task ingest` | Build the vector store from `data/` |
+| `task sync-orgs` | Regenerate organization and competition files from the Google Sheet |
+| `task ingest` | Run `sync-orgs`, then build the vector store from `data/` |
 | `task build-push` | Build and push Docker images to GCR |
 | `task update-vector-store` | Sync local `vector_store/` to GCS |
 | `task deploy` | Deploy API and UI to Cloud Run |
-| `task deploy-full` | Full pipeline: ingest → build-push → update-vector-store → deploy |
-| `task fetch-pages` | Fetch URLs as markdown (e.g. `task fetch-pages -- --file data/fetch-and-edit.urls`) |
+| `task deploy-full` | Full pipeline, in order: ingest → build-push → update-vector-store → deploy |
+| `task fetch-pages` | Fetch URLs as markdown. Defaults to `data/_fetch-and-edit.urls`; override with `task fetch-pages -- <url ...>` or `-- --file <path>` |
 | `task setup-storage` | One-time: create GCS bucket and IAM for vector store |
 
 Optional tag for build-push: `TAG=sha-abc123 task build-push`.

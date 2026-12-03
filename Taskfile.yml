@@ -38,17 +38,18 @@ tasks:
       - ./scripts/deploy-cloudrun.sh
 
   deploy-full:
-    desc: Full pipeline — ingest, build-push, update-vector-store, deploy
-    deps:
-      - ingest
-      - build-push
-      - update-vector-store
-      - deploy
+    desc: Full pipeline — ingest, build-push, update-vector-store, deploy (in order)
+    # cmds, not deps: Task runs deps in parallel, and these must run sequentially.
+    cmds:
+      - task: ingest
+      - task: build-push
+      - task: update-vector-store
+      - task: deploy
 
   fetch-pages:
-    desc: Fetch URLs from data/_fetch-and-edit.urls as markdown
+    desc: Fetch URLs as markdown (default data/_fetch-and-edit.urls; override with -- <urls or --file path>)
     cmds:
-      - python scripts/fetch_pages.py --file data/_fetch-and-edit.urls
+      - python scripts/fetch_pages.py {{.CLI_ARGS | default "--file data/_fetch-and-edit.urls"}}
 
   setup-storage:
     desc: One-time setup — create GCS bucket and IAM for vector store

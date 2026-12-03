@@ -62,3 +62,7 @@ Additionally the competition may provide referees with:
 - **Game day emergency hotline** (for no-shows, send-offs, injuries, etc.)
 
 
+## Gear
+
+Oregon has a special relationship with Capelli.  You can obtain referee kits at discounted prices
+at https://teams.us.capellisport.com/reforegcom/man100/mandatorykit

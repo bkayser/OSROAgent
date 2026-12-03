@@ -269,7 +269,7 @@ Use these tables to map `license_id` and `discipline` from the user-licenses res
 | Regional Emeritus Referee | referee_16 | referee | 2 | referee_emeritus |
 | FIFA Futsal Referee | referee_11 | referee | 1 | referee_futsal |
 | Regional Futsal Referee | referee_12 | referee | 2 | referee_futsal |
-| Grassroots Futsal Referee | referee_29 | referee | 3 | referee_futsal |
+| Futsal Referee | referee_29 | referee | 3 | referee_futsal |
 | National Instructor | referee_32 | referee | 1 | referee_instructor |
 | Regional Instructor | referee_21 | referee | 2 | referee_instructor |
 | Grassroots Instructor | referee_22 | referee | 3 | referee_instructor |
