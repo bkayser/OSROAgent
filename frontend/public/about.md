@@ -12,6 +12,10 @@ This is an independent, personal project. It is **not affiliated with, sponsored
 * **Knowledge base:** We ingest documentation from RefTown, OYSA, NWSC, and the Oregon Soccer Referee Organization.
 * **License lookup:** The bot can query public USSF data to show your license status and expiration dates.
 
+## Privacy
+
+There are no accounts, cookies or analytics. Questions and IP addresses are logged so answers can be reviewed. See the [Privacy Policy](/privacy) for details.
+
 ## Feedback
 
 This application is experimental.  I value any feedback or corrections. Please use the *Submit feedback* link at the bottom of the page (or in the menu) to report missing or incorrect information.

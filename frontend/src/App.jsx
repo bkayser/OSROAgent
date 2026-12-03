@@ -436,6 +436,13 @@ function Layout() {
         >
           Submit feedback
         </button>
+        <span className="mx-2 text-gray-300" aria-hidden="true">|</span>
+        <Link
+          to="/privacy"
+          className="text-brand-green hover:underline focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 rounded"
+        >
+          Privacy Policy
+        </Link>
       </footer>
 
       {showFeedbackModal && (
@@ -998,6 +1005,7 @@ function App() {
         <Route path="/" element={<ChatView />} />
         <Route path="/license" element={<Navigate to="/?license=1" replace />} />
         <Route path="/about" element={<MarkdownPage slug="about" title="About" />} />
+        <Route path="/privacy" element={<MarkdownPage slug="privacy" title="Privacy Policy" />} />
         <Route path="/for-assignors" element={<MarkdownPage slug="for-assignors" title="For Assignors" />} />
         <Route path="/organizations" element={<OrganizationsPage />} />
         <Route path="/sample-questions" element={<SampleQuestionsPage />} />
