@@ -7,8 +7,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        'oregon-green': '#005A2B',
-        'oregon-gold': '#FFC72C',
+        // Taken from public/logo.svg, plus a referee-kit charcoal.
+        'brand-green': '#0d692c',
+        'brand-green-dark': '#094d20',
+        'brand-yellow': '#f4e42a',
+        'brand-charcoal': '#1d211f',
       },
     },
   },

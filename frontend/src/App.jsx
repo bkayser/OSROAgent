@@ -26,7 +26,7 @@ function BetaSplash({ onDismiss, content }) {
           </div>
 
           {/* Content - rendered from markdown */}
-          <div className="prose prose-sm max-w-none prose-headings:text-gray-800 prose-h2:text-lg prose-h2:font-semibold prose-h2:text-oregon-green prose-h3:font-semibold prose-h3:mt-5 prose-h3:mb-2 prose-p:text-gray-600 prose-li:text-gray-600 prose-a:text-oregon-green prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-700">
+          <div className="prose prose-sm max-w-none prose-headings:text-gray-800 prose-h2:text-lg prose-h2:font-semibold prose-h2:text-brand-green prose-h3:font-semibold prose-h3:mt-5 prose-h3:mb-2 prose-p:text-gray-600 prose-li:text-gray-600 prose-a:text-brand-green prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-700">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>
               {content}
             </ReactMarkdown>
@@ -36,7 +36,7 @@ function BetaSplash({ onDismiss, content }) {
           <div className="mt-8 flex justify-center">
             <button
               onClick={onDismiss}
-              className="bg-oregon-green hover:bg-green-700 text-white px-8 py-3 rounded-xl font-semibold transition-colors shadow-md"
+              className="bg-brand-green hover:bg-brand-green-dark text-white px-8 py-3 rounded-xl font-semibold transition-colors shadow-md"
             >
               Got it, let's go!
             </button>
@@ -68,16 +68,16 @@ function MarkdownPage({ slug, title }) {
   }, [slug])
 
   const linkStyle = slug === 'organizations'
-    ? 'prose-a:text-oregon-green prose-a:underline hover:prose-a:underline'
-    : 'prose-a:text-oregon-green prose-a:no-underline hover:prose-a:underline'
-  const proseClass = `prose prose-sm max-w-none prose-headings:text-gray-800 prose-h2:text-lg prose-h2:font-semibold prose-h2:text-oregon-green prose-h3:font-semibold prose-h3:mt-5 prose-h3:mb-2 prose-p:text-gray-600 prose-li:text-gray-600 ${linkStyle} prose-strong:text-gray-700`
+    ? 'prose-a:text-brand-green prose-a:underline hover:prose-a:underline'
+    : 'prose-a:text-brand-green prose-a:no-underline hover:prose-a:underline'
+  const proseClass = `prose prose-sm max-w-none prose-headings:text-gray-800 prose-h2:text-lg prose-h2:font-semibold prose-h2:text-brand-green prose-h3:font-semibold prose-h3:mt-5 prose-h3:mb-2 prose-p:text-gray-600 prose-li:text-gray-600 ${linkStyle} prose-strong:text-gray-700`
   return (
     <main className="flex-1 max-w-4xl w-full mx-auto p-4 md:p-6">
       <div className="mb-4">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="text-oregon-green hover:underline focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 rounded"
+          className="text-brand-green hover:underline focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 rounded"
         >
           ← Chat
         </button>
@@ -119,7 +119,7 @@ function SampleQuestionsPage() {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="text-oregon-green hover:underline focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 rounded"
+          className="text-brand-green hover:underline focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 rounded"
         >
           ← Chat
         </button>
@@ -132,17 +132,17 @@ function SampleQuestionsPage() {
       {error && <p className="text-red-600">Failed to load sample questions.</p>}
       {!loading && !error && sections.map(({ section, questions }) => (
         <section key={section} className="mb-6">
-          <h2 className="text-lg font-semibold text-oregon-green mb-3">{section}</h2>
+          <h2 className="text-lg font-semibold text-brand-green mb-3">{section}</h2>
           <ul className="space-y-2">
             {questions.map((q) => (
               <li key={q}>
                 <button
                   type="button"
                   onClick={() => navigate('/', { state: { submitQuestion: q } })}
-                  className="w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 bg-white hover:bg-oregon-green hover:text-white hover:border-oregon-green focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-2 transition-colors group"
+                  className="w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 bg-white hover:bg-brand-green hover:text-white hover:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2 transition-colors group"
                 >
                   <span className="flex-1">{q}</span>
-                  <span className="shrink-0 text-sm font-medium text-oregon-green group-hover:text-white flex items-center gap-1">
+                  <span className="shrink-0 text-sm font-medium text-brand-green group-hover:text-white flex items-center gap-1">
                     Ask in chat
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -156,7 +156,7 @@ function SampleQuestionsPage() {
       ))}
       {!loading && !error && sections.length > 0 && (
         <section className="mb-6">
-          <h2 className="text-lg font-semibold text-oregon-green mb-3">Other languages</h2>
+          <h2 className="text-lg font-semibold text-brand-green mb-3">Other languages</h2>
           <ul className="space-y-2">
             {[
               { lang: 'Español', q: '¿Cómo me certifico para ser árbitro?' },
@@ -169,11 +169,11 @@ function SampleQuestionsPage() {
                 <button
                   type="button"
                   onClick={() => navigate('/', { state: { submitQuestion: q } })}
-                  className="w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 bg-white hover:bg-oregon-green hover:text-white hover:border-oregon-green focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-2 transition-colors group"
+                  className="w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl border border-gray-200 bg-white hover:bg-brand-green hover:text-white hover:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2 transition-colors group"
                 >
                   <span className="flex-1">{q}</span>
                   <span className="shrink-0 text-sm text-gray-500 group-hover:text-white">{lang}</span>
-                  <span className="shrink-0 text-sm font-medium text-oregon-green group-hover:text-white flex items-center gap-1">
+                  <span className="shrink-0 text-sm font-medium text-brand-green group-hover:text-white flex items-center gap-1">
                     Ask in chat
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -359,17 +359,17 @@ function Layout() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      <header className="bg-oregon-green text-white py-3 px-4 md:py-6 md:px-6 shadow-lg">
+      <header className="bg-brand-charcoal border-b-4 border-brand-yellow text-white py-3 px-4 md:py-6 md:px-6 shadow-lg">
         <div className="max-w-4xl mx-auto flex flex-row items-center justify-between gap-4">
           <div className="flex flex-row items-center gap-8 min-w-0">
             <img
-              src="/Logo_OSRO-alpha.png"
-              alt="Oregon Soccer Referee Organization"
-              className="h-20 shrink-0 hidden md:block"
+              src="/logo.svg"
+              alt=""
+              className="h-20 w-20 shrink-0 hidden md:block"
             />
             <div className="text-left min-w-0">
               <h1 className="text-2xl font-bold">Soccer Referee Concierge</h1>
-              <p className="text-green-100 text-sm mt-1">
+              <p className="text-brand-yellow text-sm mt-1">
                 Your AI assistant for soccer rules and referee procedures
               </p>
             </div>
@@ -400,7 +400,7 @@ function Layout() {
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
-                className="p-2 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-oregon-green"
+                className="p-2 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-brand-green"
                 aria-label="Close menu"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /> </svg>
@@ -412,7 +412,7 @@ function Layout() {
                   key={label}
                   type="button"
                   onClick={action}
-                  className="text-left px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-oregon-green focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-inset"
+                  className="text-left px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-inset"
                 >
                   {label}
                 </button>
@@ -426,10 +426,13 @@ function Layout() {
 
       <footer className="text-center text-gray-500 text-sm py-3 md:py-4 border-t border-gray-200 mt-auto">
         <p className="mb-2">Oregon Soccer Referee Concierge &copy; 2026</p>
+        <p className="mb-2 px-4">
+          An independent project, not affiliated with or endorsed by the Oregon Soccer Referee Organization (OSRO).
+        </p>
         <button
           type="button"
           onClick={openFeedbackModal}
-          className="text-oregon-green hover:underline focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 rounded"
+          className="text-brand-green hover:underline focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 rounded"
         >
           Submit feedback
         </button>
@@ -444,7 +447,7 @@ function Layout() {
                 Tell us what information is missing or incorrect so we can improve.
               </p>
               {feedbackSuccess ? (
-                <p className="text-oregon-green font-medium py-4">Thank you — your feedback has been submitted.</p>
+                <p className="text-brand-green font-medium py-4">Thank you — your feedback has been submitted.</p>
               ) : (
                 <form onSubmit={handleFeedbackSubmit} className="flex flex-col gap-3">
                   <div>
@@ -457,7 +460,7 @@ function Layout() {
                       value={feedbackName}
                       onChange={(e) => setFeedbackName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-oregon-green focus:border-transparent"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent"
                     />
                   </div>
                   <div>
@@ -471,7 +474,7 @@ function Layout() {
                       placeholder="Describe what information is missing or incorrect..."
                       rows={4}
                       required
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-oregon-green focus:border-transparent resize-y"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent resize-y"
                     />
                   </div>
                   <div className="flex gap-2 justify-end pt-1">
@@ -485,7 +488,7 @@ function Layout() {
                     <button
                       type="submit"
                       disabled={feedbackSubmitting || !feedbackDescription.trim()}
-                      className="bg-oregon-green hover:bg-green-700 disabled:bg-gray-400 text-white px-4 py-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed"
+                      className="bg-brand-green hover:bg-brand-green-dark disabled:bg-gray-400 text-white px-4 py-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed"
                     >
                       {feedbackSubmitting ? 'Submitting…' : 'Submit'}
                     </button>
@@ -535,7 +538,7 @@ function ScopedChatView() {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="text-oregon-green hover:underline focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 rounded"
+            className="text-brand-green hover:underline focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 rounded"
           >
             ← Chat
           </button>
@@ -544,7 +547,7 @@ function ScopedChatView() {
           No organization or competition found for &quot;{scopeSlug}&quot;.
         </p>
         <p>
-          Check the <Link to="/organizations" className="text-oregon-green hover:underline">List of Organizations</Link> for valid links.
+          Check the <Link to="/organizations" className="text-brand-green hover:underline">List of Organizations</Link> for valid links.
         </p>
       </main>
     )
@@ -780,13 +783,13 @@ function ChatView({ scope }) {
       {showBetaSplash && <BetaSplash onDismiss={dismissBetaSplash} content={betaContent} />}
       <main className="flex-1 max-w-4xl w-full mx-auto p-2 md:p-4 flex flex-col">
         {scope && (
-          <div className="mb-3 md:mb-4 flex items-center justify-between gap-2 rounded-lg bg-oregon-green/10 border border-oregon-green/30 px-4 py-2">
+          <div className="mb-3 md:mb-4 flex items-center justify-between gap-2 rounded-lg bg-brand-green/10 border border-brand-green/30 px-4 py-2">
             <p className="text-sm text-gray-800">
               Providing information about <strong>{scope.fullName}</strong>
             </p>
             <Link
               to="/"
-              className="text-sm text-oregon-green hover:underline font-medium shrink-0"
+              className="text-sm text-brand-green hover:underline font-medium shrink-0"
             >
               Clear scope
             </Link>
@@ -796,12 +799,7 @@ function ChatView({ scope }) {
           {messages.length === 0 ? (
             <div className="text-center text-gray-500 mt-2 md:mt-20">
               <div className="mb-2 md:mb-4 flex justify-center">
-                <img
-                  src="/OSRO_Site_Logo_About-300x126.png"
-                  alt="OSRO"
-                  className="h-24 w-auto md:hidden"
-                />
-                <span className="text-6xl hidden md:inline">⚽</span>
+                <img src="/logo.svg" alt="" className="h-24 w-24" />
               </div>
               <h2 className="text-xl font-semibold mb-1 md:mb-2">Welcome!</h2>
               <p className="max-w-md mx-auto mb-3 md:mb-6">
@@ -810,7 +808,7 @@ function ChatView({ scope }) {
               <p className="max-w-md mx-auto mb-4">
                 <Link
                   to="/sample-questions"
-                  className="text-oregon-green hover:underline focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 rounded font-medium"
+                  className="text-brand-green hover:underline focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 rounded font-medium"
                 >
                   Sample questions
                 </Link>
@@ -832,14 +830,14 @@ function ChatView({ scope }) {
                   <div
                     className={`max-w-[80%] rounded-2xl px-4 py-3 ${
                       message.role === 'user'
-                        ? 'bg-oregon-green text-white rounded-br-md'
+                        ? 'bg-brand-green text-white rounded-br-md'
                         : 'bg-white text-gray-800 shadow-md rounded-bl-md border border-gray-100'
                     }`}
                   >
                     {message.role === 'user' ? (
                       <p className="whitespace-pre-wrap">{message.content}</p>
                     ) : (
-                      <div className="prose prose-sm max-w-none prose-headings:mt-3 prose-headings:mb-2 prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0.5 prose-pre:bg-gray-800 prose-pre:text-gray-100 prose-code:text-oregon-green prose-code:bg-gray-100 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none">
+                      <div className="prose prose-sm max-w-none prose-headings:mt-3 prose-headings:mb-2 prose-p:my-1.5 prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0.5 prose-pre:bg-gray-800 prose-pre:text-gray-100 prose-code:text-brand-green prose-code:bg-gray-100 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none">
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>
                           {message.content}
                         </ReactMarkdown>
@@ -876,9 +874,9 @@ function ChatView({ scope }) {
                           onClick={() => handleGrade(message.logId, 'up')}
                           disabled={gradingLogId === message.logId}
                           title="Helpful"
-                          className={`p-1.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 disabled:opacity-50 ${
+                          className={`p-1.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 disabled:opacity-50 ${
                             gradesByLogId[message.logId] === 'up'
-                              ? 'bg-oregon-green/15 shadow-inner text-oregon-green'
+                              ? 'bg-brand-green/15 shadow-inner text-brand-green'
                               : 'hover:bg-gray-100 text-gray-400'
                           }`}
                           aria-label="Thumbs up"
@@ -892,7 +890,7 @@ function ChatView({ scope }) {
                           onClick={() => handleGrade(message.logId, 'down')}
                           disabled={gradingLogId === message.logId}
                           title="Not helpful"
-                          className={`p-1.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 disabled:opacity-50 ${
+                          className={`p-1.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 disabled:opacity-50 ${
                             gradesByLogId[message.logId] === 'down'
                               ? 'bg-gray-200 shadow-inner text-gray-600'
                               : 'hover:bg-gray-100 text-gray-400'
@@ -926,14 +924,14 @@ function ChatView({ scope }) {
                     value={licenseEmail}
                     onChange={(e) => setLicenseEmail(e.target.value)}
                     placeholder="your.email@example.com"
-                    className="rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-oregon-green focus:border-transparent"
+                    className="rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent"
                     autoFocus
                     required
                   />
                   <div className="flex gap-2">
                     <button
                       type="submit"
-                      className="bg-oregon-green hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+                      className="bg-brand-green hover:bg-brand-green-dark text-white px-4 py-2 rounded-lg font-medium transition-colors"
                     >
                       Look Up
                     </button>
@@ -977,13 +975,13 @@ function ChatView({ scope }) {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask about league rules, using Reftown, assignments, certification, and more..."
-            className="flex-1 rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-oregon-green focus:border-transparent shadow-sm"
+            className="flex-1 rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent shadow-sm"
             disabled={isLoading || licenseLoading || showEmailPrompt}
           />
           <button
             type="submit"
             disabled={isLoading || licenseLoading || showEmailPrompt || !question.trim()}
-            className="bg-oregon-green hover:bg-green-700 disabled:bg-gray-400 text-white px-6 py-3 rounded-xl font-medium transition-colors shadow-sm disabled:cursor-not-allowed"
+            className="bg-brand-green hover:bg-brand-green-dark disabled:bg-gray-400 text-white px-6 py-3 rounded-xl font-medium transition-colors shadow-sm disabled:cursor-not-allowed"
           >
             Send
           </button>

@@ -3,6 +3,10 @@
 This application is a specialized AI chatbot for Oregon soccer referees. It uses a custom knowledge base grounded in regional data to answer questions about IFAB and league rules, referee procedures, getting assignments, and using Reftown.
 
 
+## Not an Official OSRO Product
+
+This is an independent, personal project. It is **not affiliated with, sponsored by, or endorsed by** the Oregon Soccer Referee Organization (OSRO), U.S. Soccer, or any league or association it mentions. Answers are AI-generated and may be wrong. Verify rulings, policies and deadlines against official sources.
+
 ## How It Works
 
 * **Knowledge base:** We ingest documentation from RefTown, OYSA, NWSC, and the Oregon Soccer Referee Organization.

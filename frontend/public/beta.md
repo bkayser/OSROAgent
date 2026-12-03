@@ -9,6 +9,10 @@ This site is a **chat assistant for Oregon soccer referees**. Ask in plain langu
 - Getting assignments, using Reftown, and who to contact  
 - Your USSF license status (when the assistant needs to look it up, it will guide you)
 
+### Not an official source
+
+This is an independent project, **not affiliated with or endorsed by** the Oregon Soccer Referee Organization (OSRO) or any league or association. Verify anything important against official sources.
+
 ### This is a beta
 
 We’re still **testing** the experience to see whether it’s **useful for a wider audience**. Answers may be incomplete or wrong sometimes. If something looks off, please use **Feedback** at the bottom of the page (and thumbs up or down on replies) so we can improve.
