@@ -53,7 +53,7 @@ Endpoints (`backend/main.py`):
    - no scope: general documents only;
    - scope found in the question: general documents plus those for the matching organizations/competitions;
    - scope from the URL: two searches, scoped and general, merged so that scoped documents are always present.
-4. **Generation**: the retrieved chunks and the question are placed in a prompt (built inline in `chat()`) and sent to Gemini (`gemini-3-flash-preview`).
+4. **Generation**: the retrieved chunks and the question are placed in a prompt (built inline in `chat()`) and sent to Gemini (`gemini-3.8-flash`, API `v1`).
 5. **Logging** (`chat_log.py`): question, answer, and sources are appended to a Google Sheet. Logging is best-effort and never fails the request.
 
 The vector store and the heavier libraries are loaded lazily on first use so the container starts quickly.

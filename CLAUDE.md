@@ -2,7 +2,7 @@
 
 RAG chat app for Oregon soccer referees. Live at https://oregonref.chat.
 
-- **Backend**: FastAPI (`backend/`), FAISS vector store, FastEmbed (`BAAI/bge-small-en-v1.5`) embeddings, Gemini (`gemini-3-flash-preview`) via `google-genai`.
+- **Backend**: FastAPI (`backend/`), FAISS vector store, FastEmbed (`BAAI/bge-small-en-v1.5`) embeddings, Gemini (`gemini-3.8-flash`) via `google-genai`, with the API version pinned to `v1` in code.
 - **Frontend**: Vite + React 18 + Tailwind + react-router (`frontend/`), served by nginx in production.
 - **Ingestion**: Python scripts in `scripts/`, driven by [Task](https://taskfile.dev) (`Taskfile.yml`).
 - **Deploy**: two Cloud Run services (API + UI) in GCP project `oregon-referees`, `us-west1`.
