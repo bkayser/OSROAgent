@@ -11,7 +11,7 @@ Consistent and constant referee education is a key priority in OYSA’s mission.
 
 **Courses for Beginners**
 
-The introductory course offered: the Grassroots Referee Course.  The Grassroots course is the starting point for new referees of *all* ages (subject to the minimum age restrictions defined below).
+The introductory course offered is the First Time Referee Course.  This course is the starting point for new referees of *all* ages (subject to the minimum age restrictions defined below).
 
 **Referee Traits and Skills**
 

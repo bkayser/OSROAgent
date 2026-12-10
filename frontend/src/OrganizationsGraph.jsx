@@ -73,7 +73,7 @@ function RefTownOrgNode({ data }) {
   return (
     <SlugNodeBase
       data={data}
-      className="rounded bg-[#166534] text-white shadow"
+      className="rounded bg-[#0d692c] text-white shadow"
     />
   )
 }
@@ -82,7 +82,7 @@ function NWSCParentNode({ data }) {
   return (
     <SlugNodeBase
       data={data}
-      className="rounded bg-[#14532d] text-white shadow-md"
+      className="rounded bg-[#1d211f] text-white shadow-md"
     />
   )
 }
@@ -91,7 +91,7 @@ function NWSCPayorNode({ data }) {
   return (
     <SlugNodeBase
       data={data}
-      className="rounded-lg bg-[#15803d] text-white shadow"
+      className="rounded-lg bg-[#3f4a44] text-white shadow"
     />
   )
 }
@@ -163,7 +163,7 @@ function NodePopup({ node, onClose }) {
         {homepage && (
           <div>
             <span className="text-gray-500">Homepage:</span>{' '}
-            <a href={homepage} target="_blank" rel="noopener noreferrer" className="text-oregon-green hover:underline">
+            <a href={homepage} target="_blank" rel="noopener noreferrer" className="text-brand-green hover:underline">
               {homepage.replace(/^https?:\/\//, '').split('/')[0]}
             </a>
           </div>
@@ -172,7 +172,7 @@ function NodePopup({ node, onClose }) {
       <div className="mt-2 flex items-center gap-3">
         <Link
           to={`/${d.slug ?? (d.id?.match(/^S5_-_(.+)$/)?.[1] ?? d.id)}`}
-          className="text-xs font-medium text-oregon-green hover:underline"
+          className="text-xs font-medium text-brand-green hover:underline"
         >
           Ask about {fullName}
         </Link>
@@ -207,7 +207,7 @@ function graphJsonToFlow(rawNodes, rawEdges) {
     type: 'smoothstep',
     animated: e.type === 'parent_of',
     style: e.type === 'parent_of'
-      ? { stroke: '#166534', strokeWidth: 2, strokeDasharray: '5,5' }
+      ? { stroke: '#0d692c', strokeWidth: 2, strokeDasharray: '5,5' }
       : { stroke: '#6b7280', strokeWidth: 2 },
   }))
 
@@ -316,9 +316,9 @@ function OrganizationsFlow({
         <MiniMap
           nodeColor={(node) => {
             const s = node.type
-            if (s === 'nwsc_parent') return '#14532d'
-            if (s === 'nwsc_payor') return '#15803d'
-            if (s === 'reftown_top') return '#166534'
+            if (s === 'nwsc_parent') return '#1d211f'
+            if (s === 'nwsc_payor') return '#3f4a44'
+            if (s === 'reftown_top') return '#0d692c'
             return '#9ca3af'
           }}
         />

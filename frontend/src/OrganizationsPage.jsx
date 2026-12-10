@@ -6,7 +6,7 @@ import rehypeRaw from 'rehype-raw'
 import OrganizationsGraph from './OrganizationsGraph.jsx'
 
 const PROSE_CLASS =
-  'prose prose-sm max-w-none prose-headings:text-gray-800 prose-h2:text-lg prose-h2:font-semibold prose-h2:text-oregon-green prose-h3:font-semibold prose-h3:mt-5 prose-h3:mb-2 prose-p:text-gray-600 prose-li:text-gray-600 prose-a:text-oregon-green prose-a:underline hover:prose-a:underline prose-strong:text-gray-700'
+  'prose prose-sm max-w-none prose-headings:text-gray-800 prose-h2:text-lg prose-h2:font-semibold prose-h2:text-brand-green prose-h3:font-semibold prose-h3:mt-5 prose-h3:mb-2 prose-p:text-gray-600 prose-li:text-gray-600 prose-a:text-brand-green prose-a:underline hover:prose-a:underline prose-strong:text-gray-700'
 
 export default function OrganizationsPage() {
   const navigate = useNavigate()
@@ -85,7 +85,7 @@ export default function OrganizationsPage() {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="text-oregon-green hover:underline focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 rounded"
+          className="text-brand-green hover:underline focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 rounded"
         >
           ← Chat
         </button>
@@ -96,9 +96,9 @@ export default function OrganizationsPage() {
         <button
           type="button"
           onClick={() => setTab('list')}
-          className={`px-4 py-2 rounded-t-lg font-medium focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 ${
+          className={`px-4 py-2 rounded-t-lg font-medium focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 ${
             tab === 'list'
-              ? 'bg-oregon-green text-white'
+              ? 'bg-brand-green text-white'
               : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
           }`}
         >
@@ -107,9 +107,9 @@ export default function OrganizationsPage() {
         <button
           type="button"
           onClick={() => setTab('map')}
-          className={`px-4 py-2 rounded-t-lg font-medium focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-1 ${
+          className={`px-4 py-2 rounded-t-lg font-medium focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-1 ${
             tab === 'map'
-              ? 'bg-oregon-green text-white'
+              ? 'bg-brand-green text-white'
               : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
           }`}
         >
@@ -120,7 +120,7 @@ export default function OrganizationsPage() {
       {tab === 'list' && (
         <>
           <section className="mb-6">
-            <h2 className="text-lg font-semibold text-oregon-green mb-3">Chat with an organization or competition</h2>
+            <h2 className="text-lg font-semibold text-brand-green mb-3">Chat with an organization or competition</h2>
             <p className="text-sm text-gray-600 mb-3">
               Click a link below to open the chat scoped to that organization or competition. Your questions will use their rules and information.
             </p>
@@ -135,7 +135,7 @@ export default function OrganizationsPage() {
                       <li key={o.id}>
                         <Link
                           to={`/${o.id}`}
-                          className="text-oregon-green hover:underline"
+                          className="text-brand-green hover:underline"
                         >
                           {o.fullName}
                         </Link>
@@ -150,7 +150,7 @@ export default function OrganizationsPage() {
                       <li key={c.id}>
                         <Link
                           to={`/${c.id}`}
-                          className="text-oregon-green hover:underline"
+                          className="text-brand-green hover:underline"
                         >
                           {c.fullName}
                         </Link>
@@ -179,7 +179,7 @@ export default function OrganizationsPage() {
             <button
               type="button"
               onClick={handlePrint}
-              className="bg-oregon-green hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-oregon-green focus:ring-offset-2"
+              className="bg-brand-green hover:bg-brand-green-dark text-white px-4 py-2 rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
             >
               Print
             </button>

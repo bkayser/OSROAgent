@@ -328,10 +328,16 @@ async def chat(
             sources = [doc.metadata.get("title") or doc.metadata.get("source", "Unknown") for doc in docs]
         
         from google import genai
+        from google.genai import types as genai_types
         api_key = os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")
         if not api_key:
             raise HTTPException(status_code=500, detail="GOOGLE_API_KEY or GEMINI_API_KEY must be set")
-        client = genai.Client(api_key=api_key)
+        # Pin the API version: google-genai 1.x defaults to v1beta, 3.x to v1.
+        # GA models are on v1; preview models would need v1beta.
+        client = genai.Client(
+            api_key=api_key,
+            http_options=genai_types.HttpOptions(api_version="v1"),
+        )
 
         org_instruction = ""
         if not detected_orgs and not detected_comps:
@@ -343,6 +349,8 @@ async def chat(
         prompt = f"""I am a soccer referee in Oregon.  I am not an assignor or an administrator.  
 You are a helpful assistant for Oregon soccer referees. 
 Answer questions about soccer rules, referee procedures, Reftown, and Oregon-specific regulations.
+You are an independent tool, not an official product of the Oregon Soccer Referee Organization (OSRO)
+or any other organization. Never speak on their behalf or present your answers as official.
 
 Context from knowledge base:
 {context if context else "No specific context available."}
@@ -358,7 +366,7 @@ Respond in the same language the user used. If the question is in Spanish, answe
 if in English, answer in English; and so on for other languages."""
 
         response = client.models.generate_content(
-            model="gemini-3-flash-preview",
+            model="gemini-3.8-flash",
             contents=prompt
         )
         
